@@ -1,0 +1,17 @@
+# Dépendances ultra-légères de Fiscal AI pour déploiement Cloud (< 500 Mo RAM)
+# Utilise `fastembed` (ONNX Runtime) au lieu de `torch` et `sentence-transformers`.
+# Compatible Streamlit Community Cloud (1 Go RAM) et Hugging Face Spaces.
+# Bornes minimales alignées sur l'environnement local validé (.venv312).
+
+streamlit>=1.60.0
+pypdf>=6.0.0
+pypdfium2>=4.30.0
+pytesseract>=0.3.13
+chromadb>=1.5.0
+fastembed>=0.8.0
+numpy>=2.0.0
+pandas>=2.2.0
+altair>=5.4.0
+pillow>=10.4.0
+python-dotenv>=1.0.1
+requests>=2.32.0

@@ -1,0 +1,680 @@
+/* ==========================================================================
+   Fiscal AI — Design SaaS minimaliste (Bleu nuit, Blanc, Gris clair)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --navy-950: #081326;
+    --navy-900: #0F1E3A;
+    --navy-800: #172B4D;
+    --blue-600: #2563EB;
+    --blue-500: #3B82F6;
+    --sky-400: #38BDF8;
+    --sky-100: #E0F2FE;
+    --sky-50: #EFF6FF;
+    --slate-900: #0F172A;
+    --slate-700: #334155;
+    --slate-500: #64748B;
+    --slate-200: #E2E8F0;
+    --slate-100: #F1F5F9;
+    --user-bubble: #EAECEF;
+    --bg-canvas: #FFFFFF;
+    --white: #FFFFFF;
+}
+
+html, body, [class*="css"] {
+    font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--slate-900);
+}
+
+.stApp {
+    background-color: var(--bg-canvas);
+}
+
+/* Barre supérieure Streamlit transparente : masque uniquement les icônes Cloud/développeur
+   en haut à droite (Share, étoile, crayon, GitHub, menu) sans jamais masquer le bouton
+   natif d'ouverture/fermeture de la barre latérale situé à gauche dans `stToolbar` */
+[data-testid="stHeader"],
+[data-testid="stToolbar"] {
+    background: transparent !important;
+    border-bottom: none !important;
+}
+
+[data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 99999 !important;
+    pointer-events: auto !important;
+}
+
+button[data-testid="stExpandSidebarButton"],
+[data-testid="stExpandSidebarButton"] button,
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="collapsedControl"] button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: var(--navy-900) !important;
+    background-color: rgba(255, 255, 255, 0.94) !important;
+    border: 1px solid var(--slate-200) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+    width: 36px !important;
+    height: 36px !important;
+}
+
+[data-testid="stExpandSidebarButton"] span,
+[data-testid="stExpandSidebarButton"] svg,
+[data-testid="stSidebarCollapsedControl"] span,
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="collapsedControl"] span,
+[data-testid="collapsedControl"] svg {
+    color: var(--navy-900) !important;
+    fill: var(--navy-900) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stToolbarActions"],
+[data-testid="stToolbarActionButton"],
+[data-testid="stActionButton"],
+[data-testid="stAppDeployButton"],
+[data-testid="stMainMenu"],
+[data-testid="stStatusWidget"],
+[data-testid="stDecoration"],
+[data-testid="manage-app-button"],
+div[class*="viewerBadge"],
+a[class*="viewerBadge"],
+.stAppDeployButton,
+#MainMenu,
+footer {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Espace principal épuré, centré sur la conversation */
+[data-testid="stMainBlockContainer"],
+.block-container {
+    max-width: 860px !important;
+    width: 100% !important;
+    padding-top: 2.2rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    padding-bottom: 5.5rem !important;
+}
+
+/* ==========================================================================
+   Barre latérale — Bleu nuit minimaliste + Historique des conversations
+   ========================================================================== */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
+    border-right: 1px solid rgba(56, 189, 248, 0.14);
+}
+
+section[data-testid="stSidebar"] > div:first-child,
+[data-testid="stSidebarContent"] {
+    padding-top: 0.45rem !important;
+}
+
+[data-testid="stSidebarHeader"] {
+    height: 2.1rem !important;
+    min-height: 2.1rem !important;
+    padding: 0.25rem 0.75rem 0 0.75rem !important;
+    margin-bottom: 0 !important;
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 0.2rem !important;
+}
+
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] div {
+    color: #E2E8F0;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0 0.35rem 0.85rem 0.35rem;
+    margin-top: -0.25rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.sidebar-logo-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar-brand-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.sidebar-brand-sub {
+    font-size: 0.74rem;
+    color: #93C5FD !important;
+    margin-top: 1px;
+}
+
+.sidebar-section-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94A3B8 !important;
+    padding: 0.9rem 0.35rem 0.45rem 0.35rem;
+}
+
+.sidebar-empty-history {
+    font-size: 0.8rem;
+    color: #94A3B8 !important;
+    padding: 0.35rem 0.45rem;
+    opacity: 0.85;
+}
+
+.sidebar-spacer {
+    height: 1.5rem;
+}
+
+/* Boutons dans la barre latérale alignés à gauche */
+section[data-testid="stSidebar"] .stButton > button,
+section[data-testid="stSidebar"] button[data-testid^="stBaseButton"],
+section[data-testid="stSidebar"] button[data-testid^="baseButton"] {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    border-radius: 10px;
+    padding: 0.52rem 0.75rem;
+    font-weight: 500;
+    font-size: 0.86rem;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: #CBD5E1;
+}
+
+section[data-testid="stSidebar"] button[data-testid^="stBaseButton"] > div,
+section[data-testid="stSidebar"] button[data-testid^="baseButton"] > div {
+    justify-content: flex-start !important;
+    width: 100% !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+section[data-testid="stSidebar"] button[data-testid^="stBaseButton"]:hover,
+section[data-testid="stSidebar"] button[data-testid^="baseButton"]:hover {
+    background-color: rgba(56, 189, 248, 0.12);
+    color: #FFFFFF;
+}
+
+section[data-testid="stSidebar"] button[kind="primary"],
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"],
+section[data-testid="stSidebar"] button[data-testid="baseButton-primary"] {
+    background: rgba(37, 99, 235, 0.88) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(125, 211, 252, 0.38) !important;
+    font-weight: 600;
+}
+
+/* Bouton discret "..." (popover d'actions sur une conversation) */
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button {
+    padding: 0.42rem 0.35rem !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+    border: 1px solid transparent !important;
+    background-color: transparent !important;
+    color: #CBD5E1 !important;
+    min-height: 36px;
+}
+
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button span,
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button p,
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button svg {
+    color: #CBD5E1 !important;
+    fill: #CBD5E1 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stPopover"] > button:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #FFFFFF !important;
+}
+
+/* Lisibilité et opacité 100 % garanties dans le menu popover */
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+[data-testid="stPopoverBody"] {
+    background-color: #FFFFFF !important;
+    opacity: 1 !important;
+    color: #0F172A !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stPopoverBody"] {
+    border: 1px solid var(--slate-200) !important;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18) !important;
+    padding: 0.85rem !important;
+}
+
+[data-testid="stPopoverBody"] p,
+[data-testid="stPopoverBody"] span,
+[data-testid="stPopoverBody"] label,
+[data-testid="stPopoverBody"] div {
+    color: #0F172A !important;
+}
+
+[data-testid="stPopoverBody"] input {
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
+    border: 1px solid var(--slate-200) !important;
+}
+
+[data-testid="stPopoverBody"] [data-testid="InputInstructions"] {
+    display: none !important;
+}
+
+[data-testid="stPopoverBody"] button[kind="secondary"],
+[data-testid="stPopoverBody"] button[data-testid="stBaseButton-secondary"],
+[data-testid="stPopoverBody"] button[data-testid="stBaseButton-secondaryFormSubmit"] {
+    background-color: #F8FAFC !important;
+    border: 1px solid var(--slate-200) !important;
+    color: #0F172A !important;
+}
+
+[data-testid="stPopoverBody"] button[kind="primary"],
+[data-testid="stPopoverBody"] button[data-testid="stBaseButton-primary"] {
+    background-color: #DC2626 !important;
+    border-color: #DC2626 !important;
+    color: #FFFFFF !important;
+}
+
+[data-testid="stPopoverBody"] button[kind="primary"] p,
+[data-testid="stPopoverBody"] button[kind="primary"] span,
+[data-testid="stPopoverBody"] button[kind="primary"] div,
+[data-testid="stPopoverBody"] button[data-testid="stBaseButton-primary"] p,
+[data-testid="stPopoverBody"] button[data-testid="stBaseButton-primary"] span,
+[data-testid="stPopoverBody"] button[data-testid="stBaseButton-primary"] div {
+    color: #FFFFFF !important;
+}
+
+.sidebar-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.7rem 0 0.45rem 0.25rem;
+    padding: 0.2rem 0.62rem;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(125, 211, 252, 0.38);
+    color: #BAE6FD !important;
+    font-size: 0.71rem;
+    font-weight: 600;
+}
+
+section[data-testid="stSidebar"] [data-testid="stExpander"] {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(147, 197, 253, 0.18);
+    border-radius: 10px;
+}
+
+section[data-testid="stSidebar"] input[type="password"],
+section[data-testid="stSidebar"] input[type="text"] {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   Zone conversationnelle — Messages clairement différenciés
+   ========================================================================== */
+.chat-empty-canvas {
+    min-height: 48vh;
+}
+
+/* Message utilisateur : aligné à droite, bulle gris clair, texte foncé */
+.chat-row {
+    display: flex;
+    width: 100%;
+}
+
+.chat-row-user {
+    justify-content: flex-end;
+    margin: 0.85rem 0 1.25rem 0;
+}
+
+.chat-bubble-user {
+    max-width: 74%;
+    background-color: var(--user-bubble);
+    color: var(--slate-900);
+    padding: 0.82rem 1.1rem;
+    border-radius: 18px 18px 4px 18px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.chat-bubble-user-text {
+    color: var(--slate-900);
+}
+
+.chat-bubble-user-time {
+    font-size: 0.7rem;
+    color: var(--slate-500);
+    text-align: right;
+    margin-top: 0.32rem;
+}
+
+/* Message Fiscal AI : aligné à gauche, directement sur le fond principal */
+.chat-assistant-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.25rem 0 0.55rem 0;
+}
+
+.chat-assistant-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--navy-900) 0%, var(--blue-600) 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.chat-assistant-name {
+    font-size: 0.86rem;
+    font-weight: 650;
+    color: var(--navy-900);
+    letter-spacing: -0.01em;
+}
+
+.chat-assistant-time {
+    font-size: 0.72rem;
+    color: var(--slate-500);
+    margin-left: 0.25rem;
+}
+
+.chat-assistant-spacer {
+    height: 1.1rem;
+    border-bottom: 1px solid #F1F5F9;
+    margin-bottom: 0.85rem;
+}
+
+/* Typographie fluide & tableaux lisibles dans les réponses Fiscal AI */
+[data-testid="stMain"] .stMarkdown p,
+[data-testid="stMain"] .stMarkdown li {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--slate-900);
+}
+
+[data-testid="stMain"] .stMarkdown h1,
+[data-testid="stMain"] .stMarkdown h2,
+[data-testid="stMain"] .stMarkdown h3 {
+    color: var(--navy-900);
+    letter-spacing: -0.015em;
+    margin-top: 1rem;
+    margin-bottom: 0.45rem;
+}
+
+[data-testid="stMain"] .stMarkdown table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 0.85rem 0;
+    font-size: 0.88rem;
+}
+
+[data-testid="stMain"] .stMarkdown th {
+    background-color: var(--slate-100);
+    color: var(--navy-900);
+    font-weight: 600;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--slate-200);
+    text-align: left;
+}
+
+[data-testid="stMain"] .stMarkdown td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--slate-200);
+}
+
+/* Zone de saisie fixée en bas, confortable et élégante */
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"] {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 28%) !important;
+    padding-top: 0.8rem !important;
+    padding-bottom: 1.1rem !important;
+}
+
+[data-testid="stChatInput"] {
+    max-width: 820px;
+    margin: 0 auto;
+    border-radius: 16px !important;
+    border: 1px solid var(--slate-200) !important;
+    background-color: #F8FAFC !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+}
+
+[data-testid="stChatInput"] textarea {
+    color: var(--slate-900) !important;
+    background-color: transparent !important;
+}
+
+[data-testid="stChatInput"] textarea::placeholder {
+    color: var(--slate-500) !important;
+}
+
+/* ==========================================================================
+   Volet Sources documentaires & Bibliothèque documentaire (Admin)
+   ========================================================================== */
+.minimal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--slate-200);
+}
+
+.minimal-title {
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: var(--navy-900);
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.minimal-subtitle {
+    font-size: 0.87rem;
+    color: var(--slate-500);
+    margin: 0.2rem 0 0 0;
+}
+
+.source-card {
+    background: #F8FAFC;
+    border: 1px solid var(--slate-200);
+    border-left: 3px solid var(--navy-800);
+    border-radius: 10px;
+    padding: 0.75rem 0.95rem;
+    margin-bottom: 0.55rem;
+}
+
+.source-doc-name {
+    font-size: 0.87rem;
+    font-weight: 650;
+    color: var(--navy-900);
+    margin-bottom: 0.35rem;
+}
+
+.source-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.45rem;
+}
+
+.source-excerpt {
+    font-size: 0.83rem;
+    color: var(--slate-700);
+    line-height: 1.48;
+    margin: 0;
+}
+
+.doc-row-title {
+    font-size: 0.96rem;
+    font-weight: 650;
+    color: var(--navy-900);
+    margin: 0 0 0.35rem 0;
+}
+
+.doc-row-meta {
+    font-size: 0.82rem;
+    color: var(--slate-500);
+    margin-top: 0.35rem;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.56rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.pill-navy {
+    background-color: #E2E8F0;
+    color: var(--navy-900);
+}
+
+.pill-blue {
+    background-color: var(--sky-100);
+    color: #0369A1;
+}
+
+.pill-soft {
+    background-color: var(--slate-100);
+    color: var(--slate-700);
+}
+
+.pill-amber {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.pill-green {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.pill-red {
+    background-color: #FEE2E2;
+    color: #991B1B;
+}
+
+.doc-error-box {
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-left: 3px solid #DC2626;
+    border-radius: 8px;
+    padding: 0.55rem 0.8rem;
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    color: #991B1B;
+    line-height: 1.42;
+}
+
+.doc-ocr-box {
+    background-color: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-left: 3px solid #D97706;
+    border-radius: 8px;
+    padding: 0.55rem 0.8rem;
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    color: #92400E;
+    line-height: 1.42;
+}
+
+.doc-note-line {
+    font-size: 0.79rem;
+    color: var(--slate-500);
+    margin-top: 0.4rem;
+}
+
+/* Boutons principaux harmonisés */
+[data-testid="stMain"] .stButton > button,
+[data-testid="stMain"] .stDownloadButton > button {
+    border-radius: 10px;
+    font-weight: 550;
+    transition: all 0.15s ease;
+}
+
+[data-testid="stMain"] .stButton > button[kind="primary"] {
+    background-color: var(--navy-900);
+    border-color: var(--navy-900);
+    color: #FFFFFF;
+}
+
+[data-testid="stMain"] .stButton > button[kind="primary"]:hover {
+    background-color: var(--navy-800);
+    border-color: var(--navy-800);
+}
+
+[data-testid="stMain"] .stButton > button[kind="secondary"],
+[data-testid="stMain"] .stDownloadButton > button {
+    background-color: var(--white);
+    border: 1px solid var(--slate-200);
+    color: var(--navy-900);
+}
+
+[data-testid="stMain"] .stButton > button[kind="secondary"]:hover,
+[data-testid="stMain"] .stDownloadButton > button:hover {
+    border-color: var(--navy-800);
+    color: var(--navy-900);
+    background-color: var(--slate-100);
+}
+
+@media (max-width: 768px) {
+    [data-testid="stMainBlockContainer"],
+    .block-container {
+        padding-top: 3.4rem !important;
+        padding-left: 0.9rem !important;
+        padding-right: 0.9rem !important;
+        padding-bottom: 5.5rem !important;
+    }
+
+    .chat-bubble-user {
+        max-width: 90%;
+        font-size: 0.92rem;
+        padding: 0.72rem 0.92rem;
+    }
+}
